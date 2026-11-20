@@ -25,6 +25,13 @@ const mentions = [
     height: 209,
     href: "https://www.pressandjournal.co.uk/fp/lifestyle/travel/7104304/gamrie-chalets-travel-report-gardenstown/",
   },
+  {
+    name: "Homes & Interiors Scotland",
+    src: "/H_IScotland_Logo.png",
+    width: 420,
+    height: 196,
+    href: "https://homesandinteriorsscotland.com/2026/11/50-luxury-christmas-gifts-for-people-with-exceptional-taste/",
+  },
 ];
 
 export default function FeaturedIn() {
