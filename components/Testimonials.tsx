@@ -120,23 +120,15 @@ function GoogleReviewCard({
   );
 }
 
-export default async function Testimonials({
-  withSchema = true,
-}: {
-  /** The review markup for search results. Only on the homepage: the reviews
-      are about Gamrie Chalets as a whole, not a single property. */
-  withSchema?: boolean;
-} = {}) {
+export default async function Testimonials() {
   const google = await getGoogleReviews();
 
   return (
     <section className="bg-muted px-6 py-24">
-      {withSchema && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewJsonLd) }}
-        />
-      )}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewJsonLd) }}
+      />
       <div className="mx-auto max-w-6xl">
         <h2 className="text-center text-xs font-semibold tracking-[0.3em] text-accent uppercase">
           What Our Guests Say About Gamrie Chalets

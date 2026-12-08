@@ -6,7 +6,7 @@ import LodgifyBookingWidget from "@/components/LodgifyBookingWidget";
 import TwinChaletCalendar from "@/components/TwinChaletCalendar";
 import PropertyBooking from "@/components/booking/PropertyBooking";
 import ReassuranceStrip from "@/components/ReassuranceStrip";
-import Testimonials, { PropertyGoogleReviews } from "@/components/Testimonials";
+import { PropertyGoogleReviews } from "@/components/Testimonials";
 import { isDirectBookingEnabled } from "@/lib/booking/feature";
 import { propertyBookingFacts } from "@/lib/reassurance";
 import { properties } from "@/lib/properties";
@@ -256,14 +256,7 @@ export default async function PropertyPage({
             </Link>
           )}
         </div>
-      </div>
 
-      {/* The same guest reviews as the homepage, full width. */}
-      <div className="mt-16">
-        <Testimonials withSchema={false} />
-      </div>
-
-      <div className="mx-auto max-w-6xl px-6">
         {property.location && (
           <div className="mt-16 rounded-2xl border border-border bg-muted px-6 py-8 shadow-lg sm:px-10 sm:py-10">
             <h2 className="text-2xl font-semibold text-foreground sm:text-3xl">
