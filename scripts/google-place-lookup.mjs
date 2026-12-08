@@ -1,29 +1,35 @@
 // One-time lookup of your Google Business Profile's Place ID, for the Google
-// reviews on the homepage. Run it yourself in a terminal, from the project
-// folder:
+// reviews on the homepage.
 //
-//   node scripts/google-place-lookup.mjs
+// 1. Put your key in .env.local (in the project folder) on its own line:
+//      GOOGLE_PLACES_API_KEY=your-key
+// 2. From the project folder run:
+//      node scripts/google-place-lookup.mjs                 (searches "Gamrie Chalets, Gardenstown")
+//      node scripts/google-place-lookup.mjs "Other name"    (searches for something else)
+//      node scripts/google-place-lookup.mjs --pick 2        (choose result 2 instead of 1)
 //
-// It asks for your Google Places API key, searches Google for your business,
-// shows the rating and review count it finds so you can check it's the right
-// one, and prints the GOOGLE_* settings to add to Vercel. It can also save
-// them to .env.local for local testing. The key goes only to Google and, if
-// you choose, into .env.local.
+// It lists what Google finds, with ratings, and saves the chosen place's
+// GOOGLE_PLACE_ID into .env.local. The key is never printed, and goes only
+// to Google.
 
-import { createInterface } from "node:readline";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
-const rl = createInterface({ input: process.stdin, output: process.stdout });
-const ask = (q) => new Promise((resolve) => rl.question(q, (a) => resolve(a.trim())));
+const ENV_PATH = ".env.local";
+const envText = existsSync(ENV_PATH) ? readFileSync(ENV_PATH, "utf8") : "";
+const fromFile = envText.match(/^GOOGLE_PLACES_API_KEY=(.*)$/m)?.[1]?.trim().replace(/^["']|["']$/g, "");
+const key = process.env.GOOGLE_PLACES_API_KEY || fromFile;
 
-const key = process.env.GOOGLE_PLACES_API_KEY || (await ask("Google Places API key: "));
 if (!key) {
-  console.log("No key given.");
+  console.log(`No key found. Add this line to ${ENV_PATH} in the project folder, then run this again:`);
+  console.log("  GOOGLE_PLACES_API_KEY=your-key");
   process.exit(1);
 }
 
+const args = process.argv.slice(2);
+const pickAt = args.indexOf("--pick");
+const pick = pickAt >= 0 ? Number(args[pickAt + 1]) : 1;
 const query =
-  (await ask('Search for (Enter for "Gamrie Chalets, Gardenstown"): ')) ||
+  args.filter((_, i) => i !== pickAt && i !== pickAt + 1).join(" ").trim() ||
   "Gamrie Chalets, Gardenstown";
 
 const res = await fetch("https://places.googleapis.com/v1/places:searchText", {
@@ -38,45 +44,37 @@ const res = await fetch("https://places.googleapis.com/v1/places:searchText", {
 });
 const body = await res.json();
 if (!res.ok) {
-  console.log(`\nGoogle said no (${res.status}): ${body.error?.message ?? JSON.stringify(body)}`);
+  console.log(`Google said no (${res.status}): ${body.error?.message ?? JSON.stringify(body)}`);
   console.log("Check the key is right and that the Places API (New) is enabled for it.");
   process.exit(1);
 }
 
-const places = body.places ?? [];
+const places = (body.places ?? []).slice(0, 5);
 if (places.length === 0) {
-  console.log("\nNothing found. Try the exact name shown on Google Maps.");
+  console.log(`Nothing found for "${query}". Try the exact name shown on Google Maps.`);
   process.exit(1);
 }
 
-console.log("");
-places.slice(0, 5).forEach((p, i) => {
+console.log(`Google results for "${query}":\n`);
+places.forEach((p, i) => {
   const stars = p.rating ? `${p.rating}★ from ${p.userRatingCount} reviews` : "no reviews";
-  console.log(`${i + 1}. ${p.displayName?.text} — ${p.formattedAddress} (${stars})`);
+  console.log(`${i === pick - 1 ? "→" : " "} ${i + 1}. ${p.displayName?.text} — ${p.formattedAddress} (${stars})`);
 });
 
-const pick = Number((await ask("\nWhich one is yours? [1]: ")) || "1");
 const place = places[pick - 1];
 if (!place) {
-  console.log("Not a valid choice.");
+  console.log(`\nThere's no result ${pick}.`);
   process.exit(1);
 }
 
-const lines = [`GOOGLE_PLACES_API_KEY=${key}`, `GOOGLE_PLACE_ID=${place.id}`];
-console.log(`\nAdd these to Vercel (Preview for dev, Production for live):\n`);
-console.log(`  GOOGLE_PLACES_API_KEY=<the key you just entered>`);
-console.log(`  GOOGLE_PLACE_ID=${place.id}\n`);
+const kept = envText
+  .split(/\r?\n/)
+  .filter((l) => !/^GOOGLE_PLACE_ID=/.test(l))
+  .join("\n")
+  .replace(/\n*$/, "\n");
+writeFileSync(ENV_PATH, `${kept}GOOGLE_PLACE_ID=${place.id}\n`);
 
-if ((await ask("Also save them to .env.local for local testing? [y/N]: ")).toLowerCase() === "y") {
-  const path = ".env.local";
-  let env = existsSync(path) ? readFileSync(path, "utf8") : "";
-  env = env
-    .split(/\r?\n/)
-    .filter((l) => !/^GOOGLE_(PLACES_API_KEY|PLACE_ID)=/.test(l))
-    .join("\n")
-    .replace(/\n*$/, "\n");
-  writeFileSync(path, `${env}${lines.join("\n")}\n`);
-  console.log("Saved to .env.local.");
+console.log(`\nSaved GOOGLE_PLACE_ID=${place.id} to ${ENV_PATH} (result ${pick}).`);
+if (places.length > 1) {
+  console.log("If that's the wrong one, run again with --pick and the right number.");
 }
-
-rl.close();
