@@ -47,3 +47,32 @@ img {
   user-select: none;
   -webkit-touch-callout: none;
 }
+
+/* "As Featured In" strip: loops when the logos don't fit on one line. */
+@keyframes featured-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.featured-marquee {
+  animation: featured-scroll var(--featured-duration, 30s) linear infinite;
+}
+
+.featured-viewport:hover .featured-marquee,
+.featured-viewport:focus-within .featured-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .featured-viewport {
+    overflow-x: auto;
+  }
+
+  .featured-marquee {
+    animation: none;
+  }
+}
