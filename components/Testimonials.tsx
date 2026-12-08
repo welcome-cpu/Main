@@ -190,23 +190,26 @@ export default async function Testimonials() {
 }
 
 /**
- * Up to two Google reviews that mention this property by name, for its own
- * page. Uses the same daily Google data as the reviews section, so nothing
- * extra is fetched; renders nothing when no review names the property.
+ * Two Google reviews for a property page. The reviews are for Gamrie Chalets
+ * as a whole, so every page gets them; ones that name this property come
+ * first, and the heading only names the property when every review shown
+ * does. Uses the same daily Google data as the homepage, so nothing extra is
+ * fetched; renders nothing without Google data.
  */
 export async function PropertyGoogleReviews({ propertyName }: { propertyName: string }) {
   const google = await getGoogleReviews();
   const name = propertyName.toLowerCase();
-  const mentions = (google?.reviews ?? [])
-    .filter((review) => review.text.toLowerCase().includes(name))
-    .slice(0, 2);
-  if (!google || mentions.length === 0) return null;
+  const names = (text: string) => text.toLowerCase().includes(name);
+  const all = google?.reviews ?? [];
+  const shown = [...all.filter((r) => names(r.text)), ...all.filter((r) => !names(r.text))].slice(0, 2);
+  if (!google || shown.length === 0) return null;
+  const about = shown.every((r) => names(r.text)) ? propertyName : "Gamrie Chalets";
 
   return (
     <section aria-labelledby="property-reviews" className="mt-10">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h2 id="property-reviews" className="text-xl font-semibold text-foreground sm:text-2xl">
-          What guests say about {propertyName}
+          What guests say about {about}
         </h2>
         {google.reviewsUrl && (
           <a
@@ -221,7 +224,7 @@ export async function PropertyGoogleReviews({ propertyName }: { propertyName: st
         )}
       </div>
       <div className="mt-6 grid gap-6 md:grid-cols-2">
-        {mentions.map((review) => (
+        {shown.map((review) => (
           <GoogleReviewCard
             key={`${review.author}-${review.publishTime}`}
             review={review}

@@ -42,8 +42,29 @@ describe("PropertyGoogleReviews", () => {
     expect(html).toContain("5.0 from 3 Google reviews");
   });
 
-  it("shows nothing when no review names the property", async () => {
-    expect(await render("Mohr Rest")).toBe("");
+  it("still shows two reviews, about Gamrie Chalets, when none names the property", async () => {
+    const html = await render("Mohr Rest");
+    expect(html).toContain("What guests say about Gamrie Chalets");
+    expect(html).toContain("Ann");
+    expect(html).toContain("Ben");
+    expect(html).not.toContain("Cat");
+  });
+
+  it("puts a review naming the property first, and then reviews in general", async () => {
+    google.value = {
+      rating: 5,
+      count: 3,
+      reviews: [
+        review("Ann", "Muckle View is an absolute delight", "2026-11-03"),
+        review("Eve", "Murray Cottage had room for all of us", "2026-10-15"),
+        review("Dan", "Lovely spot above Gardenstown", "2026-10-01"),
+      ],
+    };
+    const html = await render("Murray Cottage");
+    expect(html.indexOf("Eve")).toBeGreaterThan(-1);
+    expect(html.indexOf("Eve")).toBeLessThan(html.indexOf("Ann"));
+    expect(html).not.toContain("Dan");
+    expect(html).toContain("What guests say about Gamrie Chalets");
   });
 
   it("shows nothing without Google data", async () => {
