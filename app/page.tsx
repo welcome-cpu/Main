@@ -6,6 +6,8 @@ import Testimonials from "@/components/Testimonials";
 import BackgroundVideo from "@/components/BackgroundVideo";
 import EmailSignupForm from "@/components/EmailSignupForm";
 import { bookableProperties } from "@/lib/properties";
+import ReassuranceStrip from "@/components/ReassuranceStrip";
+import { reassuranceItems } from "@/lib/reassurance";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -93,7 +95,8 @@ const murrayCottage = bookableProperties.find(
 )!;
 const mohrRest = bookableProperties.find((p) => p.slug === "mohr-rest")!;
 
-export default function Home() {
+export default async function Home() {
+  const reassurance = await reassuranceItems();
   return (
     <>
       <section className="relative flex min-h-[85vh] items-end overflow-hidden px-6 pb-16 text-primary-foreground">
@@ -154,6 +157,7 @@ export default function Home() {
           >
             Check Availability
           </Link>
+          <ReassuranceStrip items={reassurance} className="mt-3" />
         </div>
       </section>
 

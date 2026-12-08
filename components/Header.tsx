@@ -3,6 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import ReassuranceStrip from "@/components/ReassuranceStrip";
+import type { ReassuranceItem } from "@/lib/reassurance";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
@@ -50,7 +52,7 @@ function LinkLabel({ link }: { link: NavLink }) {
   );
 }
 
-export default function Header() {
+export default function Header({ reassurance }: { reassurance: ReassuranceItem[] }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -185,6 +187,12 @@ export default function Header() {
         </div>
       </div>
 
+      {/* Desktop: the reassurance line under the Book Now button's header
+          bar. Phones get it in the bottom booking bar and menu instead. */}
+      <div className="hidden border-t border-border/60 bg-muted/70 nav:block">
+        <ReassuranceStrip items={reassurance} className="mx-auto max-w-6xl px-6 py-1.5 text-center" />
+      </div>
+
       {/* Rendered on <body>: the header's blur would otherwise confine a fixed panel to the header strip. */}
       {menuOpen &&
         createPortal(
@@ -260,6 +268,7 @@ export default function Header() {
               >
                 Book Now
               </Link>
+              <ReassuranceStrip items={reassurance} className="mt-3 text-center" />
             </div>
           </div>,
           document.body,
