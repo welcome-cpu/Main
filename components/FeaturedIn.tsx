@@ -32,6 +32,12 @@ const mentions = [
     height: 196,
     href: "https://homesandinteriorsscotland.com/2026/11/50-luxury-christmas-gifts-for-people-with-exceptional-taste/",
   },
+  {
+    name: "Take a Break",
+    src: "/Take_a_Break.svg",
+    width: 1000,
+    height: 591,
+  },
 ];
 
 export default function FeaturedIn() {
