@@ -1,3 +1,4 @@
+import Marquee from "@/components/Marquee";
 import { reviews } from "@/lib/reviews";
 import { getGoogleReviews, type GoogleReview } from "@/lib/google-reviews";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
@@ -32,6 +33,9 @@ const reviewJsonLd = {
     },
   })),
 };
+
+// Cards share a fixed width so the scrolling line looks even.
+const CARD_CLASS = "w-[min(22rem,calc(100vw-3rem))] shrink-0 text-left";
 
 function Stars({ rating }: { rating: number }) {
   const full = Math.round(rating);
@@ -70,7 +74,9 @@ function GoogleMark({ className = "h-4 w-4" }: { className?: string }) {
 
 function GoogleReviewCard({ review }: { review: GoogleReview }) {
   return (
-    <div className="flex flex-col rounded-2xl border border-border bg-background p-8">
+    <div
+      className={`${CARD_CLASS} flex flex-col rounded-2xl border border-border bg-background p-8`}
+    >
       <div className="flex items-center justify-between">
         <Stars rating={review.rating} />
         <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
@@ -143,15 +149,13 @@ export default async function Testimonials() {
           </div>
         )}
 
-        <div
-          className={`mt-10 grid gap-8 sm:grid-cols-2 ${
-            reviews.length + (google?.reviews.length ?? 0) > 2 ? "lg:grid-cols-3" : ""
-          }`}
-        >
+        {/* One line of cards that slowly scrolls (pausing on hover/touch)
+            when they don't all fit. */}
+        <Marquee className="mt-10" gap={24} speed={25}>
           {reviews.map((review) => (
             <div
               key={review.name}
-              className="flex flex-col rounded-2xl border border-border bg-background p-8"
+              className={`${CARD_CLASS} flex flex-col rounded-2xl border border-border bg-background p-8`}
             >
               <Stars rating={review.ratingValue} />
               <h3 className="mt-4 text-lg font-semibold text-foreground">
@@ -172,7 +176,7 @@ export default async function Testimonials() {
               review={review}
             />
           ))}
-        </div>
+        </Marquee>
       </div>
     </section>
   );
