@@ -1,9 +1,12 @@
 import { reviews } from "@/lib/reviews";
+import { getGoogleReviews, type GoogleReview } from "@/lib/google-reviews";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 // Review/AggregateRating schema lives here, next to the reviews it
 // describes, so it can only ever appear on a page where they're actually
 // rendered — Google requires review markup to match visible content.
+// Only our own reviews go in it: Google's guidelines don't allow marking
+// up reviews taken from other sites (Google, Airbnb, …) as our own.
 const reviewJsonLd = {
   "@context": "https://schema.org",
   "@type": "LodgingBusiness",
@@ -30,7 +33,83 @@ const reviewJsonLd = {
   })),
 };
 
-export default function Testimonials() {
+function Stars({ rating }: { rating: number }) {
+  const full = Math.round(rating);
+  return (
+    <div className="text-oak" role="img" aria-label={`Rated ${rating} out of 5`}>
+      <span aria-hidden>
+        {"★".repeat(full)}
+        <span className="opacity-30">{"★".repeat(5 - full)}</span>
+      </span>
+    </div>
+  );
+}
+
+function GoogleMark({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 48 48" className={className} aria-hidden>
+      <path
+        fill="#FFC107"
+        d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.9z"
+      />
+      <path
+        fill="#FF3D00"
+        d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"
+      />
+      <path
+        fill="#4CAF50"
+        d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"
+      />
+      <path
+        fill="#1976D2"
+        d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"
+      />
+    </svg>
+  );
+}
+
+function GoogleReviewCard({ review }: { review: GoogleReview }) {
+  return (
+    <div className="flex flex-col rounded-2xl border border-border bg-background p-8">
+      <div className="flex items-center justify-between">
+        <Stars rating={review.rating} />
+        <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+          <GoogleMark />
+          Google
+        </span>
+      </div>
+      <p className="mt-4 line-clamp-[10] text-sm leading-relaxed text-muted-foreground">
+        &ldquo;{review.text}&rdquo;
+      </p>
+      {review.reviewUrl && (
+        <a
+          href={review.reviewUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-2 text-xs font-medium text-accent underline underline-offset-2"
+        >
+          Read on Google
+        </a>
+      )}
+      <div className="mt-auto pt-6">
+        <p className="text-sm font-medium text-foreground">
+          {review.authorUrl ? (
+            <a href={review.authorUrl} target="_blank" rel="noopener noreferrer">
+              {review.author}
+            </a>
+          ) : (
+            review.author
+          )}
+        </p>
+        <p className="text-xs text-muted-foreground">{review.when}</p>
+      </div>
+    </div>
+  );
+}
+
+export default async function Testimonials() {
+  const google = await getGoogleReviews();
+
   return (
     <section className="bg-muted px-6 py-24">
       <script
@@ -45,26 +124,53 @@ export default function Testimonials() {
           Read why guests return to our clifftop chalets above the Moray
           Firth.
         </p>
-        <div className="mt-10 grid gap-8 sm:grid-cols-2">
+
+        {google && (
+          <div className="mt-6 flex justify-center">
+            <a
+              href={google.reviewsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full border border-border bg-background px-5 py-2 text-sm text-foreground transition-colors hover:border-accent"
+            >
+              <GoogleMark className="h-5 w-5" />
+              <span className="font-semibold">{google.rating.toFixed(1)}</span>
+              <Stars rating={google.rating} />
+              <span className="text-muted-foreground">
+                from {google.count} Google review{google.count === 1 ? "" : "s"}
+              </span>
+            </a>
+          </div>
+        )}
+
+        <div
+          className={`mt-10 grid gap-8 sm:grid-cols-2 ${
+            reviews.length + (google?.reviews.length ?? 0) > 2 ? "lg:grid-cols-3" : ""
+          }`}
+        >
           {reviews.map((review) => (
             <div
               key={review.name}
-              className="rounded-2xl border border-border bg-background p-8"
+              className="flex flex-col rounded-2xl border border-border bg-background p-8"
             >
-              <div className="text-oak" aria-hidden>
-                ★★★★★
-              </div>
+              <Stars rating={review.ratingValue} />
               <h3 className="mt-4 text-lg font-semibold text-foreground">
                 {review.title}
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                 &ldquo;{review.text}&rdquo;
               </p>
-              <p className="mt-6 text-sm font-medium text-foreground">
-                {review.name}
-              </p>
-              <p className="text-xs text-muted-foreground">{review.context}</p>
+              <div className="mt-auto pt-6">
+                <p className="text-sm font-medium text-foreground">{review.name}</p>
+                <p className="text-xs text-muted-foreground">{review.context}</p>
+              </div>
             </div>
+          ))}
+          {google?.reviews.map((review) => (
+            <GoogleReviewCard
+              key={`${review.author}-${review.publishTime}`}
+              review={review}
+            />
           ))}
         </div>
       </div>
