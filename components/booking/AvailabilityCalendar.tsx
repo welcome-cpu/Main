@@ -3,12 +3,14 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import CheckoutStep, { type StayPayload } from "@/components/booking/CheckoutStep";
 import PriceBreakdown from "@/components/booking/PriceBreakdown";
+import ReassuranceStrip from "@/components/ReassuranceStrip";
 import type { PublicCalendar } from "@/lib/booking/public";
 import { TERMS_PATH, TERMS_SUMMARY } from "@/lib/booking/terms";
 import type { ChaletSetup, PublicExtra } from "@/lib/booking/setup";
 import { addDays, daysBetween } from "@/lib/dates";
 import { formatPence } from "@/lib/money";
 import type { Quote, QuoteError } from "@/lib/pricing/quote";
+import type { ReassuranceItem } from "@/lib/reassurance";
 
 type QuoteResponse = {
   available: boolean;
@@ -122,8 +124,11 @@ function bookableDates(calendar: PublicCalendar, booked: Set<string>) {
 export default function AvailabilityCalendar({
   chalets,
   initial = null,
+  reassurance = [],
 }: {
   chalets: ChaletSetup[];
+  /** "Free date changes · Dogs £40/stay · …", shown under the Book button. */
+  reassurance?: ReassuranceItem[];
   /** Dates and guests carried over from a search. */
   initial?: InitialStay | null;
 }) {
@@ -488,6 +493,7 @@ export default function AvailabilityCalendar({
                   showName={offerTwins}
                   result={results[chalet.slug] ?? { state: "loading" }}
                   hideIfTaken={offerTwins}
+                  reassurance={reassurance}
                   onBook={(quote) =>
                     setCheckout({ slug: chalet.slug, name: chalet.calendar.property.name, stay: stayFor(chalet), quote })
                   }
@@ -514,6 +520,7 @@ function ChaletCard({
   showName,
   result,
   hideIfTaken,
+  reassurance,
   onBook,
 }: {
   name: string;
@@ -521,6 +528,7 @@ function ChaletCard({
   showName: boolean;
   result: ChaletResult;
   hideIfTaken: boolean;
+  reassurance: ReassuranceItem[];
   onBook: (quote: Quote) => void;
 }) {
   if (result.state === "taken" && hideIfTaken) {
@@ -594,6 +602,7 @@ function ChaletCard({
           {showName ? `Book ${name}` : "Book now"}
         </button>
       )}
+      {quote && <ReassuranceStrip items={reassurance} newTab className="mt-2 text-center" />}
     </div>
   );
 }

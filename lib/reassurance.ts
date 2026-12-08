@@ -21,7 +21,10 @@ const rangeLowPence = (range: string) => {
  * Prices come from the live rates. With a slug it describes that property;
  * without, the lowest price across all of them.
  */
-export async function reassuranceItems(slug?: string): Promise<ReassuranceItem[]> {
+export async function reassuranceItems(
+  slug?: string,
+  { withPrice = true }: { withPrice?: boolean } = {},
+): Promise<ReassuranceItem[]> {
   const facts = await bookingFactsBySlug();
   const scope = slug ? properties.filter((p) => p.slug === slug) : properties;
 
@@ -39,7 +42,7 @@ export async function reassuranceItems(slug?: string): Promise<ReassuranceItem[]
   const showDogs = dogFees.size === 1 && typeof dogFee === "number" && dogFee > 0;
 
   return [
-    ...(fromPence ? [{ text: `From ${pounds(fromPence)}/night` }] : []),
+    ...(withPrice && fromPence ? [{ text: `From ${pounds(fromPence)}/night` }] : []),
     { text: "Free date changes", href: TERMS_PATH },
     ...(showDogs ? [{ text: `Dogs ${pounds(dogFee)}/stay` }] : []),
     { text: "Book direct, best price" },

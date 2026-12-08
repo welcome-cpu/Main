@@ -7,13 +7,8 @@ import Footer from "@/components/Footer";
 import ImageProtection from "@/components/ImageProtection";
 import MobileBookBar from "@/components/MobileBookBar";
 import { isDirectBookingEnabled } from "@/lib/booking/feature";
-import { reassuranceItems } from "@/lib/reassurance";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
-
-// The reassurance strip by the Book buttons shows "From £X/night" from the
-// live rates; refresh pages hourly so it keeps up with rate changes.
-export const revalidate = 3600;
 
 const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 // Only fire GA on the actual production deployment, so preview builds and
@@ -112,10 +107,7 @@ const lodgingBusinessJsonLd = {
 // "cover" lets the mobile booking bar use the iPhone safe-area inset.
 export const viewport: Viewport = { viewportFit: "cover" };
 
-export default async function RootLayout({ children }: LayoutProps<"/">) {
-  // "From £X/night · Free date changes · …" by the Book buttons, site-wide.
-  const reassurance = await reassuranceItems();
-
+export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
@@ -143,10 +135,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(lodgingBusinessJsonLd) }}
         />
         <ImageProtection />
-        <Header reassurance={reassurance} />
+        <Header />
         <main className="flex-1">{children}</main>
         <Footer />
-        <MobileBookBar chaletBookingOnPage={isDirectBookingEnabled()} reassurance={reassurance} />
+        <MobileBookBar chaletBookingOnPage={isDirectBookingEnabled()} />
         <SpeedInsights />
       </body>
     </html>

@@ -7,9 +7,12 @@ import type { ReassuranceItem } from "@/lib/reassurance";
  */
 export default function ReassuranceStrip({
   items,
+  newTab = false,
   className = "",
 }: {
   items: ReassuranceItem[];
+  /** Open links in a new tab, e.g. so a guest keeps the dates they picked. */
+  newTab?: boolean;
   className?: string;
 }) {
   if (items.length === 0) return null;
@@ -20,7 +23,7 @@ export default function ReassuranceStrip({
           {i > 0 && <span aria-hidden> · </span>}
           <span className="whitespace-nowrap">
             {item.href ? (
-              <a href={item.href} className="underline decoration-border underline-offset-2 hover:text-foreground">
+              <a href={item.href} target={newTab ? "_blank" : undefined} className="underline decoration-border underline-offset-2 hover:text-foreground">
                 {item.text}
               </a>
             ) : (

@@ -3,12 +3,19 @@
 import { useEffect, useState } from "react";
 import AvailabilityCalendar from "@/components/booking/AvailabilityCalendar";
 import type { ChaletSetup } from "@/lib/booking/setup";
+import type { ReassuranceItem } from "@/lib/reassurance";
 
 /**
  * The booking widget on a property page. Property pages are built ahead of
  * time, so live availability is fetched once the page opens.
  */
-export default function PropertyBooking({ slug }: { slug: string }) {
+export default function PropertyBooking({
+  slug,
+  reassurance,
+}: {
+  slug: string;
+  reassurance?: ReassuranceItem[];
+}) {
   const [chalets, setChalets] = useState<ChaletSetup[] | null>(null);
   const [failed, setFailed] = useState(false);
 
@@ -48,5 +55,5 @@ export default function PropertyBooking({ slug }: { slug: string }) {
       </div>
     );
   }
-  return <AvailabilityCalendar chalets={chalets} />;
+  return <AvailabilityCalendar chalets={chalets} reassurance={reassurance} />;
 }

@@ -6,7 +6,6 @@ import LodgifyBookingWidget from "@/components/LodgifyBookingWidget";
 import TwinChaletCalendar from "@/components/TwinChaletCalendar";
 import PropertyBooking from "@/components/booking/PropertyBooking";
 import { isDirectBookingEnabled } from "@/lib/booking/feature";
-import ReassuranceStrip from "@/components/ReassuranceStrip";
 import { reassuranceItems } from "@/lib/reassurance";
 import { properties } from "@/lib/properties";
 import { breadcrumbJsonLd } from "@/lib/breadcrumb";
@@ -61,7 +60,8 @@ export default async function PropertyPage({
     notFound();
   }
   const twin = property.twinSlug ? properties.find((p) => p.slug === property.twinSlug) : undefined;
-  const reassurance = await reassuranceItems(property.slug);
+  // By the Book button; the exact price is shown right above it there.
+  const reassurance = await reassuranceItems(property.slug, { withPrice: false });
 
   const jsonLd = breadcrumbJsonLd([
     { name: "Home", path: "/" },
@@ -181,7 +181,6 @@ export default async function PropertyPage({
             </>
           ) : property.lodgifyRentalId ? (
             <div className="mt-8">
-              <ReassuranceStrip items={reassurance} className="mb-4 text-sm" />
               {/* Decided at build time: the next deploy after opening day drops it. */}
               {property.bookableFrom && property.bookableFrom > new Date().toISOString().slice(0, 10) && (
                 <p className="mb-4 rounded-xl border border-border bg-muted px-5 py-4 text-sm text-muted-foreground">
@@ -201,7 +200,7 @@ export default async function PropertyPage({
                     {twin && ` If they're taken, we'll show you whether ${twin.name}, the identical chalet next door, is free.`}
                   </p>
                   <div className="mt-6">
-                    <PropertyBooking slug={property.slug} />
+                    <PropertyBooking slug={property.slug} reassurance={reassurance} />
                   </div>
                 </section>
               ) : (
