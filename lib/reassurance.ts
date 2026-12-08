@@ -4,7 +4,7 @@ import { formatPence } from "@/lib/money";
 import { bookingFactsBySlug } from "@/lib/pricing/from-prices";
 import { properties } from "@/lib/properties";
 
-export type ReassuranceItem = { text: string; href?: string };
+export type ReassuranceItem = { text: string; href?: string; highlight?: boolean };
 
 const pounds = (pence: number) => formatPence(pence).replace(/\.00$/, "");
 
@@ -43,7 +43,7 @@ export async function reassuranceItems(
 
   return [
     ...(withPrice && fromPence ? [{ text: `From ${pounds(fromPence)}/night` }] : []),
-    { text: "Free date changes", href: TERMS_PATH },
+    { text: "Free date changes", href: TERMS_PATH, highlight: true },
     ...(showDogs ? [{ text: `Dogs ${pounds(dogFee)}/stay` }] : []),
     { text: "Book direct, best price" },
   ];
