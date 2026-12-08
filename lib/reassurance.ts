@@ -1,50 +1,45 @@
 import "server-only";
 import { TERMS_PATH } from "@/lib/booking/terms";
 import { formatPence } from "@/lib/money";
-import { bookingFactsBySlug } from "@/lib/pricing/from-prices";
+import { fromPricesBySlug, petFeesBySlug } from "@/lib/pricing/from-prices";
 import { properties } from "@/lib/properties";
 
 export type ReassuranceItem = { text: string; href?: string; highlight?: boolean };
 
 const pounds = (pence: number) => formatPence(pence).replace(/\.00$/, "");
 
-// Fallback when the database can't be reached: the low end of the
-// hand-maintained price range, e.g. "£104–£262" -> 10400.
-const rangeLowPence = (range: string) => {
-  const match = range.match(/£(\d+)/);
-  return match ? Number(match[1]) * 100 : null;
-};
-
 /**
- * The line shown by every Book button:
- * "From £X/night · Free date changes · Dogs £40/stay · Book direct, best price".
- * Prices come from the live rates. With a slug it describes that property;
- * without, the lowest price across all of them.
+ * What a property page shows around its Book button:
+ * - fromText: "From £165/night", worked out exactly as on the properties page
+ *   (the live rates, falling back to the low end of the listed price range);
+ * - items: "Dogs welcome (£40 per stay) · Move your dates free, once, up to
+ *   48 hours before arrival · Secure card payment", with the dog fee from the
+ *   live pricing settings.
  */
-export async function reassuranceItems(
-  slug?: string,
-  { withPrice = true }: { withPrice?: boolean } = {},
-): Promise<ReassuranceItem[]> {
-  const facts = await bookingFactsBySlug();
-  const scope = slug ? properties.filter((p) => p.slug === slug) : properties;
+export async function propertyBookingFacts(
+  slug: string,
+): Promise<{ fromText: string | null; items: ReassuranceItem[] }> {
+  const property = properties.find((p) => p.slug === slug);
+  if (!property) return { fromText: null, items: [] };
 
-  const fromPrices = scope
-    .map((p) => facts[p.slug]?.fromPence ?? rangeLowPence(p.priceRange))
-    .filter((pence): pence is number => pence != null);
-  const fromPence = fromPrices.length ? Math.min(...fromPrices) : null;
+  const [fromPence, petFees] = await Promise.all([fromPricesBySlug(), petFeesBySlug()]);
+  const from = fromPence[slug]
+    ? pounds(fromPence[slug])
+    : property.priceRange.split("–")[0];
+  const petFee = petFees[slug];
 
-  // Only claim a dog fee when every property in scope welcomes dogs at the
-  // same, known price.
-  const dogFees = new Set(
-    scope.map((p) => (p.dogFriendly ? facts[p.slug]?.petFeePence : undefined)),
-  );
-  const [dogFee] = dogFees;
-  const showDogs = dogFees.size === 1 && typeof dogFee === "number" && dogFee > 0;
-
-  return [
-    ...(withPrice && fromPence ? [{ text: `From ${pounds(fromPence)}/night` }] : []),
-    { text: "Free date changes", href: TERMS_PATH, highlight: true },
-    ...(showDogs ? [{ text: `Dogs ${pounds(dogFee)}/stay` }] : []),
-    { text: "Book direct, best price" },
-  ];
+  return {
+    fromText: from ? `From ${from}/night` : null,
+    items: [
+      ...(property.dogFriendly
+        ? [{ text: petFee ? `Dogs welcome (${pounds(petFee)} per stay)` : "Dogs welcome" }]
+        : []),
+      {
+        text: "Move your dates free, once, up to 48 hours before arrival",
+        href: TERMS_PATH,
+        highlight: true,
+      },
+      { text: "Secure card payment" },
+    ],
+  };
 }

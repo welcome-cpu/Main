@@ -72,10 +72,17 @@ function GoogleMark({ className = "h-4 w-4" }: { className?: string }) {
   );
 }
 
-function GoogleReviewCard({ review }: { review: GoogleReview }) {
+function GoogleReviewCard({
+  review,
+  className = CARD_CLASS,
+}: {
+  review: GoogleReview;
+  /** Sizing; defaults to the fixed width used in the scrolling line. */
+  className?: string;
+}) {
   return (
     <div
-      className={`${CARD_CLASS} flex flex-col rounded-2xl border border-border bg-background p-8`}
+      className={`${className} flex flex-col rounded-2xl border border-border bg-background p-8`}
     >
       <div className="flex items-center justify-between">
         <Stars rating={review.rating} />
@@ -185,6 +192,50 @@ export default async function Testimonials({
             />
           ))}
         </Marquee>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Up to two Google reviews that mention this property by name, for its own
+ * page. Uses the same daily Google data as the reviews section, so nothing
+ * extra is fetched; renders nothing when no review names the property.
+ */
+export async function PropertyGoogleReviews({ propertyName }: { propertyName: string }) {
+  const google = await getGoogleReviews();
+  const name = propertyName.toLowerCase();
+  const mentions = (google?.reviews ?? [])
+    .filter((review) => review.text.toLowerCase().includes(name))
+    .slice(0, 2);
+  if (!google || mentions.length === 0) return null;
+
+  return (
+    <section aria-labelledby="property-reviews" className="mt-10">
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <h2 id="property-reviews" className="text-xl font-semibold text-foreground sm:text-2xl">
+          What guests say about {propertyName}
+        </h2>
+        {google.reviewsUrl && (
+          <a
+            href={google.reviewsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
+          >
+            <GoogleMark />
+            {google.rating.toFixed(1)} from {google.count} Google review{google.count === 1 ? "" : "s"}
+          </a>
+        )}
+      </div>
+      <div className="mt-6 grid gap-6 md:grid-cols-2">
+        {mentions.map((review) => (
+          <GoogleReviewCard
+            key={`${review.author}-${review.publishTime}`}
+            review={review}
+            className="text-left"
+          />
+        ))}
       </div>
     </section>
   );

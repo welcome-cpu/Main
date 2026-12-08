@@ -5,13 +5,18 @@ import PropertyMedia from "@/components/PropertyMedia";
 import LodgifyBookingWidget from "@/components/LodgifyBookingWidget";
 import TwinChaletCalendar from "@/components/TwinChaletCalendar";
 import PropertyBooking from "@/components/booking/PropertyBooking";
-import Testimonials from "@/components/Testimonials";
+import ReassuranceStrip from "@/components/ReassuranceStrip";
+import Testimonials, { PropertyGoogleReviews } from "@/components/Testimonials";
 import { isDirectBookingEnabled } from "@/lib/booking/feature";
-import { reassuranceItems } from "@/lib/reassurance";
+import { propertyBookingFacts } from "@/lib/reassurance";
 import { properties } from "@/lib/properties";
 import { breadcrumbJsonLd } from "@/lib/breadcrumb";
 import { pageOpenGraph, pageTwitter, socialImage } from "@/lib/metadata";
 import { SITE_URL } from "@/lib/site";
+
+// "From £X/night" and the Google reviews come from live data; refresh hourly,
+// like the properties page.
+export const revalidate = 3600;
 
 const opening = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
@@ -61,8 +66,9 @@ export default async function PropertyPage({
     notFound();
   }
   const twin = property.twinSlug ? properties.find((p) => p.slug === property.twinSlug) : undefined;
-  // By the Book button; the exact price is shown right above it there.
-  const reassurance = await reassuranceItems(property.slug, { withPrice: false });
+  // "From £X/night" by the booking heading, and the reassurance line under
+  // the Book button.
+  const { fromText, items: reassurance } = await propertyBookingFacts(property.slug);
 
   const jsonLd = breadcrumbJsonLd([
     { name: "Home", path: "/" },
@@ -190,12 +196,27 @@ export default async function PropertyPage({
                   Book now for stays from that date.
                 </p>
               )}
+              {/* Google reviews that mention this property by name, if any. */}
+              <PropertyGoogleReviews propertyName={property.name} />
+              {twin && (
+                <p className="mt-8 rounded-xl border border-border bg-muted px-5 py-4 text-sm leading-relaxed text-muted-foreground">
+                  <span className="font-semibold text-foreground">Travelling with friends?</span>{" "}
+                  {property.name} and {twin.name} sit side by side.{" "}
+                  {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- plain <a> forces a full reload so the Lodgify booking widget's one-time DOM scan runs fresh */}
+                  <a href="/properties#availability" className="font-semibold text-primary underline-offset-2 hover:underline">
+                    Book both for two couples, each with their own space.
+                  </a>
+                </p>
+              )}
               {/* Where direct booking is on (the dev site; decided at build
                   time), guests book through our own pages, which also offer
                   the chalet next door. Production keeps Lodgify. */}
               {isDirectBookingEnabled() ? (
-                <section id="book" className="scroll-mt-24 rounded-2xl border border-border bg-background px-4 py-6 sm:px-8 sm:py-8">
-                  <h2 className="text-xl font-semibold text-foreground sm:text-2xl">Book {property.name}</h2>
+                <section id="book" className="mt-8 scroll-mt-24 rounded-2xl border border-border bg-background px-4 py-6 sm:px-8 sm:py-8">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <h2 className="text-xl font-semibold text-foreground sm:text-2xl">Book {property.name}</h2>
+                    {fromText && <p className="text-lg font-semibold text-foreground-strong">{fromText}</p>}
+                  </div>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                     Pick your dates to see the full price, then book and pay securely by card.
                     {twin && ` If they're taken, we'll show you whether ${twin.name}, the identical chalet next door, is free.`}
@@ -205,7 +226,11 @@ export default async function PropertyPage({
                   </div>
                 </section>
               ) : (
-                <LodgifyBookingWidget rentalId={property.lodgifyRentalId} />
+                <div className="mt-8">
+                  {fromText && <p className="mb-3 text-lg font-semibold text-foreground-strong">{fromText}</p>}
+                  <LodgifyBookingWidget rentalId={property.lodgifyRentalId} />
+                  <ReassuranceStrip items={reassurance} className="mt-3" />
+                </div>
               )}
               {twin && !isDirectBookingEnabled() && (
                 <section className="mt-10 rounded-2xl border border-border bg-muted px-5 py-6 sm:px-8 sm:py-8">

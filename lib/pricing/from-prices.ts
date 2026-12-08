@@ -26,28 +26,19 @@ export async function fromPricesBySlug(): Promise<Record<string, number>> {
 }
 
 /**
- * Per property: the lowest nightly rate over the coming year and the dog fee
- * (charged once per stay), in pence. Used by the reassurance strip by the
- * Book buttons. Empty if the database isn't available.
+ * The dog fee (charged once per stay) for each property, in pence, keyed by
+ * slug: the reassurance line under the Book button. Empty if the database
+ * isn't available.
  */
-export async function bookingFactsBySlug(): Promise<
-  Record<string, { fromPence: number | null; petFeePence: number }>
-> {
+export async function petFeesBySlug(): Promise<Record<string, number>> {
   if (!isDatabaseConfigured()) return {};
   try {
-    const rows = await db()<{ slug: string; fromPence: number | null; petFeePence: number }[]>`
-      SELECT p.slug, p.pet_fee_pence::int AS pet_fee_pence,
-        (SELECT min(n.price_pence)::int FROM nightly_rates n
-          WHERE n.property_id = p.id AND n.night BETWEEN current_date AND current_date + 365
-            AND (n.source = 'ADMIN' OR p.rate_source = 'LODGIFY')) AS from_pence
-      FROM properties p
-      WHERE p.is_active
+    const rows = await db()<{ slug: string; petFeePence: number }[]>`
+      SELECT slug, pet_fee_pence::int AS pet_fee_pence FROM properties WHERE is_active
     `;
-    return Object.fromEntries(
-      rows.map((r) => [r.slug, { fromPence: r.fromPence, petFeePence: r.petFeePence }]),
-    );
+    return Object.fromEntries(rows.map((r) => [r.slug, r.petFeePence]));
   } catch (error) {
-    logError("Couldn't load booking facts for the reassurance strip", error);
+    logError("Couldn't load dog fees for the property pages", error);
     return {};
   }
 }

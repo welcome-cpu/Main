@@ -37,7 +37,7 @@ export default async function PropertiesPage() {
     <PropertyCard
       key={p.slug}
       name={p.name}
-      description={p.description}
+      description={p.cardDescription ?? p.description}
       href={`/properties/${p.slug}`}
       bookHref={`/properties/${p.slug}${directBooking ? "#book" : ""}`}
       facts={facts(p)}

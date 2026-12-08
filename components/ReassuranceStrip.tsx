@@ -44,7 +44,7 @@ export default function ReassuranceStrip({
 function Highlight({ item, newTab }: { item: ReassuranceItem; newTab: boolean }) {
   const badge = (
     <>
-      <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden className="h-3.5 w-3.5">
+      <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden className="mt-0.5 h-3.5 w-3.5 shrink-0">
         <path
           fillRule="evenodd"
           d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0z"
@@ -55,7 +55,7 @@ function Highlight({ item, newTab }: { item: ReassuranceItem; newTab: boolean })
     </>
   );
   const className =
-    "inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-green-100 px-2.5 py-0.5 font-semibold text-green-900 ring-1 ring-green-300";
+    "inline-flex items-start gap-1 rounded-2xl bg-green-100 px-2.5 py-0.5 text-left font-semibold text-green-900 ring-1 ring-green-300";
   return item.href ? (
     <a
       href={item.href}

@@ -18,9 +18,12 @@ export const properties = [
     dogFriendly: true,
     description:
       "A contemporary studio chalet perched on the clifftop, with panoramic views across the Moray Firth and a log burner for cosy evenings in.",
+    // The card on the properties page; description stays for search results.
+    cardDescription:
+      "Our original clifftop studio, and the one our guests rave about (5★ on Google). Log burner, balcony binoculars and Moray Firth views for you and your dog.",
     tagline: "For Couples and Their Dog",
     longDescription: [
-      "Designed for two and genuinely built with dogs in mind, each studio chalet is design-led, beautifully finished, and shaped entirely around the view. Scottish and Scandinavian furnishings bring warm textures and natural materials into every corner, with pieces sourced from small local makers. The log burner keeps evenings cosy, while the balcony binoculars are there for dolphins, the aurora, and everything in between.",
+      "Muckle View is our original clifftop studio, and the one our guests rave about: designed for two, genuinely built with dogs in mind, and shaped entirely around the view. Scottish and Scandinavian furnishings bring warm textures and natural materials into every corner, with pieces sourced from small local makers. The log burner keeps evenings cosy, while the balcony binoculars are there for dolphins, the aurora, and everything in between.",
       "These are dog-friendly chalets in Aberdeenshire where your companion is every bit as welcome as you are.",
     ],
     features: [
@@ -174,9 +177,12 @@ export const properties = [
     dogFriendly: true,
     description:
       "A contemporary studio chalet perched on the clifftop, with panoramic views across the Moray Firth and a log burner for cosy evenings in.",
+    // The card on the properties page; description stays for search results.
+    cardDescription:
+      "Brand new for 2027. The same clifftop views and log burner as Muckle View, with everything fresh from day one. Be among our very first guests from 1 January.",
     tagline: "For Couples and Their Dog",
     longDescription: [
-      "Designed for two and genuinely built with dogs in mind, each studio chalet is design-led, beautifully finished, and shaped entirely around the view. Scottish and Scandinavian furnishings bring warm textures and natural materials into every corner, with pieces sourced from small local makers. The log burner keeps evenings cosy, while the balcony binoculars are there for dolphins, the aurora, and everything in between.",
+      "Brand new for 2027, Mohr Rest is ready for its very first guests: designed for two, genuinely built with dogs in mind, finished to the same standard as Muckle View next door, and shaped entirely around the view. Scottish and Scandinavian furnishings bring warm textures and natural materials into every corner, with pieces sourced from small local makers. The log burner keeps evenings cosy, while the balcony binoculars are there for dolphins, the aurora, and everything in between.",
       "These are dog-friendly chalets in Aberdeenshire where your companion is every bit as welcome as you are.",
     ],
     features: [
