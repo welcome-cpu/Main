@@ -19,7 +19,7 @@ const faqs = [
   {
     question: "Do you allow pets?",
     answer:
-      "Yes, we welcome dogs in our chalets, but there is a £40 surcharge to cover the additional cleaning required.",
+      "Yes, we welcome dogs in our chalets. There's a one-off £40 fee per stay, however many dogs you bring, to cover the extra cleaning.",
   },
   {
     question: "Do you have free wi-fi?",

@@ -127,7 +127,7 @@ export default function AvailabilityCalendar({
   reassurance = [],
 }: {
   chalets: ChaletSetup[];
-  /** "Free date changes · Dogs £40/stay · …", shown under the Book button. */
+  /** "Dogs welcome (£40 per stay, not per dog) · …", shown under the Book button. */
   reassurance?: ReassuranceItem[];
   /** Dates and guests carried over from a search. */
   initial?: InitialStay | null;

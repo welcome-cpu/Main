@@ -2,7 +2,7 @@ import { Fragment } from "react";
 import type { ReassuranceItem } from "@/lib/reassurance";
 
 /**
- * "From £X/night · Free date changes · Dogs £40/stay · Book direct, best
+ * "From £X/night · Free date changes · Dogs £40 per stay, not per dog · Book direct, best
  * price", shown by the Book buttons. Each item stays whole when the line wraps.
  */
 export default function ReassuranceStrip({
