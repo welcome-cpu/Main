@@ -22,7 +22,7 @@ describe("propertyBookingFacts", () => {
     const facts = await propertyBookingFacts("muckle-view");
     expect(facts.fromText).toBe("From £165/night");
     expect(facts.items.map((i) => i.text)).toEqual([
-      "Dogs welcome (£40 per stay)",
+      "Dogs welcome (£40 per stay, not per dog)",
       "Move your dates free, once, up to 48 hours before arrival",
       "Secure card payment",
     ]);
