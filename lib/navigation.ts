@@ -4,7 +4,7 @@
  * Christmas highlight on the Gift Vouchers link (a small gift icon and a
  * warm oak accent). Set to false in January to switch it off everywhere.
  */
-export const SEASONAL_HIGHLIGHT = true;
+export const SEASONAL_HIGHLIGHT = false;
 
 /** Where "Book Now" and "Check Availability" go: the availability search. */
 export const BOOK_HREF = "/properties#availability";
