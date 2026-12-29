@@ -31,6 +31,11 @@ const nextConfig: NextConfig = {
         destination: "/properties/murray-cottage",
         permanent: true,
       },
+      {
+        source: "/en/experiences-await",
+        destination: "/about",
+        permanent: true,
+      },
     ];
   },
 };
