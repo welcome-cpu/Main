@@ -387,4 +387,23 @@ welcomeGuides.push({
   slug: "mohr-rest",
   propertyName: "Mohr Rest",
   wifi: { network: "Mohr Rest", password: "GamrieStay#4321" },
+  // Mohr Rest has a Nespresso CitiZ&Milk (Original capsules) instead of the
+  // Vertuo Next, so swap that equipment line and its instructions.
+  kitchen: {
+    ...muckleView.kitchen,
+    equipment: muckleView.kitchen.equipment.map((item) =>
+      item.startsWith("Nespresso")
+        ? "Nespresso CitiZ&Milk coffee machine with built-in milk frother and a selection of complimentary pods"
+        : item,
+    ),
+    instructions: muckleView.kitchen.instructions.map((instruction) =>
+      instruction.title.startsWith("Nespresso")
+        ? {
+            title: "Nespresso CitiZ&Milk",
+            steps:
+              "We provide a selection of pods, with enough for your stay. Switch the machine on and wait for the buttons to stop flashing (around 25 seconds). Lift the lever, drop in a capsule and close it, then press the small cup button for an espresso or the large cup button for a lungo. For milk, fill the frother jug on the side up to the lower line for froth or the upper line for hot milk, put the lid on and press its button once to start; it stops on its own. Please rinse the jug and whisk after use. If you'd like to buy more or bring your own, this machine takes Nespresso Original capsules (the smaller ones); Vertuo pods won't fit.",
+          }
+        : instruction,
+    ),
+  },
 });
