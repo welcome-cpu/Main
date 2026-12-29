@@ -406,6 +406,22 @@ welcomeGuides.push({
         : instruction,
     ),
   },
+  // Mohr Rest also has a smart TV in the living and sleeping area.
+  livingArea: {
+    ...muckleView.livingArea,
+    features: [
+      ...muckleView.livingArea.features,
+      "Amazon Fire TV 40\" 2-Series smart TV",
+    ],
+    instructions: [
+      {
+        title: "Smart TV (Amazon Fire TV 40\" 2-Series)",
+        steps:
+          "Press the power button on the remote to switch the TV on, then press the Home button to see the apps. You're welcome to sign in to your own streaming accounts, such as Netflix or BBC iPlayer. Please remember to sign out before you leave. To search by voice, press and hold the microphone button on the remote, say what you're looking for, then let go.",
+      },
+      ...muckleView.livingArea.instructions,
+    ],
+  },
   // Mohr Rest's shower is an AQUAS AquaMax Flex Manual X-Jet rather than the
   // Indulge Touch Flex Smart.
   bathroom: {
