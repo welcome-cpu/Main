@@ -377,3 +377,14 @@ export const welcomeGuides: WelcomeGuide[] = [
     },
   },
 ];
+
+// Mohr Rest is the studio chalet next to Muckle View and is fitted out the
+// same, so its guide is a copy of Muckle View's with its own name and Wi-Fi.
+// Anything that differs later can be overridden here.
+const muckleView = welcomeGuides.find((g) => g.slug === "muckle-view")!;
+welcomeGuides.push({
+  ...muckleView,
+  slug: "mohr-rest",
+  propertyName: "Mohr Rest",
+  wifi: { network: "Mohr Rest", password: "GamrieStay#4321" },
+});
