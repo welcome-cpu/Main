@@ -406,4 +406,18 @@ welcomeGuides.push({
         : instruction,
     ),
   },
+  // Mohr Rest's shower is an AQUAS AquaMax Flex Manual X-Jet rather than the
+  // Indulge Touch Flex Smart.
+  bathroom: {
+    ...muckleView.bathroom,
+    instructions: muckleView.bathroom.instructions.map((instruction) =>
+      instruction.title.startsWith("Electric shower")
+        ? {
+            title: "Electric shower (AQUAS AquaMax Flex Manual X-Jet 9.5kW)",
+            steps:
+              "Press the Start/Stop button to switch the shower on, and allow the water to run for a few seconds. Then use the round temperature control to set the temperature: turning it towards hot slows the flow slightly and makes the water warmer. If the water feels cooler than you'd like, check the ECO button is switched off, as Eco lowers the shower's power for the warmer summer months. The diverter lets you switch between the overhead shower and the handshower. Press Start/Stop again when you've finished.",
+          }
+        : instruction,
+    ),
+  },
 });
