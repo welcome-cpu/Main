@@ -68,7 +68,10 @@ export default async function PropertyPage({
   const twin = property.twinSlug ? properties.find((p) => p.slug === property.twinSlug) : undefined;
   // "From £X/night" by the booking heading, and the reassurance line under
   // the Book button.
-  const { fromText, items: reassurance } = await propertyBookingFacts(property.slug);
+  const { fromText, perPersonText, items: reassurance } = await propertyBookingFacts(property.slug);
+  // The bigger houses also show what the From price works out at per person.
+  const priceText = fromText && perPersonText ? `${fromText} (${perPersonText})` : fromText;
+  const chalets = properties.filter((p) => p.stayType === "chalet" && !p.comingSoon);
 
   const jsonLd = breadcrumbJsonLd([
     { name: "Home", path: "/" },
@@ -167,6 +170,36 @@ export default async function PropertyPage({
             </ul>
           )}
 
+          {property.familyInfo && (
+            <section className="mt-8 rounded-2xl border border-border bg-muted px-5 py-6 sm:px-8 sm:py-8">
+              <h2 className="text-xl font-semibold text-foreground sm:text-2xl">Good to know for families</h2>
+              <ul className="mt-4 space-y-2 text-sm leading-relaxed text-muted-foreground">
+                {property.familyInfo.notes.map((note) => (
+                  <li key={note} className="flex gap-2">
+                    <span className="text-accent">•</span>
+                    <span>{note}</span>
+                  </li>
+                ))}
+                {chalets.length > 0 && (
+                  <li className="flex gap-2">
+                    <span className="text-accent">•</span>
+                    <span>
+                      Bringing grandparents or friends too? Our studio chalets,{" "}
+                      {chalets.map((c) => c.name).join(" and ")}, each sleep two and are a short walk away, so
+                      a bigger group can stay together with everyone keeping their own space.
+                    </span>
+                  </li>
+                )}
+              </ul>
+              <Link
+                href={property.familyInfo.guide.href}
+                className="mt-5 inline-block text-sm font-semibold text-primary underline-offset-2 hover:underline"
+              >
+                {property.familyInfo.guide.label} →
+              </Link>
+            </section>
+          )}
+
           {property.comingSoon ? (
             <>
               <div className="mt-8 rounded-xl border border-border bg-muted px-5 py-4 text-sm text-muted-foreground">
@@ -215,7 +248,7 @@ export default async function PropertyPage({
                 <section id="book" className="mt-8 scroll-mt-24 rounded-2xl border border-border bg-background px-4 py-6 sm:px-8 sm:py-8">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                     <h2 className="text-xl font-semibold text-foreground sm:text-2xl">Book {property.name}</h2>
-                    {fromText && <p className="text-lg font-semibold text-foreground-strong">{fromText}</p>}
+                    {priceText && <p className="text-lg font-semibold text-foreground-strong">{priceText}</p>}
                   </div>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                     Pick your dates to see the full price, then book and pay securely by card.
@@ -227,7 +260,7 @@ export default async function PropertyPage({
                 </section>
               ) : (
                 <div className="mt-8">
-                  {fromText && <p className="mb-3 text-lg font-semibold text-foreground-strong">{fromText}</p>}
+                  {priceText && <p className="mb-3 text-lg font-semibold text-foreground-strong">{priceText}</p>}
                   <LodgifyBookingWidget rentalId={property.lodgifyRentalId} />
                   <ReassuranceStrip items={reassurance} className="mt-3" />
                 </div>

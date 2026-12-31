@@ -611,7 +611,7 @@ export const posts: Post[] = [
       { type: "heading", level: 3, text: "Arrive and Let the Drive Fall Away" },
       {
         type: "paragraph",
-        text: "However far you've come, the moment the sea appears the journey starts to feel worth it. Pull up at the family home, plug the car into the on-site EV charging, and let everyone claim their favourite spot by the window. Kids gravitate to the view. Adults gravitate to the kettle. That's the natural order of things.",
+        text: "However far you've come, the moment the sea appears the journey starts to feel worth it. Pull up at the family home, carry the bags in, and let everyone claim their favourite spot by the window. Kids gravitate to the view. Adults gravitate to the kettle. That's the natural order of things.",
       },
       {
         type: "paragraph",
@@ -631,7 +631,7 @@ export const posts: Post[] = [
       { type: "heading", level: 3, text: "Dinner at The Garden Arms" },
       {
         type: "paragraph",
-        text: "For your first evening, you don't even need the car. The Garden Arms is an easy walk from the village and a relaxed spot for a family dinner, with the boats bobbing nearby. Then it's back up to the chalet to light the log burner and let the day wind down. There's something about a fire and a big view that settles a family. A gentle start, and a good one.",
+        text: "For your first evening, you don't even need the car. The Garden Arms is an easy walk from the village and a relaxed spot for a family dinner, with the boats bobbing nearby. Then it's back up to the house to light the log burner and let the day wind down. There's something about a fire and a big view that settles a family. A gentle start, and a good one.",
         links: [{ word: "The Garden Arms", href: "https://thegardenarms.com/" }],
       },
       { type: "heading", level: 2, text: "Day 2: Coastal Walks and Wildlife on the Doorstep" },

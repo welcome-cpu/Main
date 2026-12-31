@@ -109,14 +109,30 @@ export const properties = [
       "More generous in scale, the family home gives you room to spread out and truly settle in without losing an ounce of the stunning setting. The same considered design runs throughout: quality furnishings, local touches, and that sweeping view of the Firth framed in every window. It's the kind of place where children remember the holiday for years, and parents finally, properly rest.",
     ],
     features: [
-      "Ideal for families and larger groups – 3 bedrooms (4 beds) – Sleeps 6",
-      "Dog-friendly throughout",
+      "Ideal for families and larger groups – Sleeps 6",
+      "3 bedrooms: two king-size rooms and a twin room",
+      "Enclosed rear garden with a tiered patio, plus a front garden",
+      "Lounge with a sun lounge area",
       "Sea views over the Moray Firth",
+      "Dog-friendly throughout",
       "Log burner",
-      "Kitchen with coffee machine, dishwasher, washing machine, stove, microwave, oven, refrigerator, toaster, vacuum cleaner",
+      "Washing machine and dishwasher",
+      "Kitchen with coffee machine, stove, oven, microwave, refrigerator, toaster",
       "Luxury bathroom with power shower",
       "Wi-fi",
     ],
+    // The "Good to know for families" panel on the property page.
+    familyInfo: {
+      notes: [
+        "The rear garden is enclosed. An archway leads through to a neighbour's garden, and their side path has a closed gate to the front, but please keep an eye on little ones outside.",
+        "We don't provide a travel cot, high chair or stair gate, so please bring your own if you need them.",
+        "Gardenstown Beach is the nearest to the house: sandy, easy to reach, and perfect for a first paddle.",
+      ],
+      guide: {
+        label: "Read our family-friendly 3-day itinerary for the Aberdeenshire coast",
+        href: "/blog/family-friendly-3-day-aberdeenshire-coast-itinerary",
+      },
+    },
     comingSoon: false,
     location: { lat: 57.671059600000000, lng: -2.333991600000000 },
     image: {

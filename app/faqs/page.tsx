@@ -5,7 +5,7 @@ import { pageOpenGraph, pageTwitter } from "@/lib/metadata";
 
 const title = "FAQs";
 const description =
-  "Answers to common questions about staying at Gamrie Chalets — pets, wi-fi, EV charging, check-in times, cancellations, and more.";
+  "Answers to common questions about staying at Gamrie Chalets — pets, families, wi-fi, EV charging, check-in times, cancellations, and more.";
 
 export const metadata: Metadata = {
   title,
@@ -39,7 +39,22 @@ const faqs = [
   {
     question: "Do you have an electric car charger?",
     answer:
-      "Yes, at Muckle View. We offer guests complimentary untethered EV charging for one car per booking. Charging points are limited in the area, so we ensure your electric vehicle is ready for your next adventure. Please remember to bring your own cable.",
+      "Yes, at the studio chalets. We offer guests complimentary untethered EV charging for one car per booking. Charging points are limited in the area, so we ensure your electric vehicle is ready for your next adventure. Please remember to bring your own cable. Murray Cottage doesn't have an EV charger.",
+  },
+  {
+    question: "Is Murray Cottage suitable for families with children?",
+    answer:
+      "Yes. Murray Cottage is our family home, sleeping six in three bedrooms: two king-size rooms and a twin room. There's an enclosed rear garden, a lounge with a sun lounge area, and a washing machine and dishwasher to keep holiday chores down. We don't provide a travel cot, high chair or stair gate, so please bring your own if you need them.",
+  },
+  {
+    question: "Is the garden at Murray Cottage enclosed?",
+    answer:
+      "The rear garden is enclosed. An archway leads through to a neighbour's garden, and their side path has a closed gate to the front, but please keep an eye on little ones and dogs while they're outside.",
+  },
+  {
+    question: "Can a bigger group stay together?",
+    answer:
+      "Yes. Murray Cottage sleeps six, and our studio chalets, Muckle View and Mohr Rest, each sleep two and are a short walk away. Book the house with one or both chalets and up to ten of you can stay together, with everyone keeping their own space.",
   },
   {
     id: "cancellation",
