@@ -37,6 +37,8 @@ export const properties = [
       "On-site EV charging",
       "Wheelchair accessible",
     ],
+    // The same plan for both studio chalets.
+    floorPlan: { src: "/floor-plans/studio-chalet.png", width: 1788, height: 2318, alt: "Floor plan of the studio chalet: kitchen, bathroom with walk-in shower, bed and sitting room with a king-size bed and log burner, and the private terrace facing the sea" },
     comingSoon: false,
     location: { lat: 57.670563223386880, lng: -2.337134626983644 },
     image: {
@@ -133,6 +135,7 @@ export const properties = [
         href: "/blog/family-friendly-3-day-aberdeenshire-coast-itinerary",
       },
     },
+    floorPlan: { src: "/floor-plans/murray-cottage.png", width: 3926, height: 2840, alt: "Floor plan of Murray Cottage. Ground floor: sea-view porch, lounge, kitchen and dining room, and bathroom with walk-in shower. First floor: two king-size bedrooms and a twin bedroom" },
     comingSoon: false,
     location: { lat: 57.671059600000000, lng: -2.333991600000000 },
     image: {
@@ -212,6 +215,8 @@ export const properties = [
       "On-site EV charging",
       "Wheelchair accessible",
     ],
+    // The same plan for both studio chalets.
+    floorPlan: { src: "/floor-plans/studio-chalet.png", width: 1788, height: 2318, alt: "Floor plan of the studio chalet: kitchen, bathroom with walk-in shower, bed and sitting room with a king-size bed and log burner, and the private terrace facing the sea" },
     comingSoon: false,
     // Lodgify keeps it closed before this date; the site's search does too.
     bookableFrom: "2027-01-01",
