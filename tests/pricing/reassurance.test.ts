@@ -21,6 +21,8 @@ describe("propertyBookingFacts", () => {
     data.pets = livePets;
     const facts = await propertyBookingFacts("muckle-view");
     expect(facts.fromText).toBe("From £165/night");
+    // Only the bigger houses show a per-person price.
+    expect(facts.perPersonText).toBeNull();
     expect(facts.items.map((i) => i.text)).toEqual([
       "Dogs welcome (£40 per stay, not per dog)",
       "Move your dates free, once, up to 48 hours before arrival",
@@ -31,7 +33,9 @@ describe("propertyBookingFacts", () => {
 
   it("uses each property's own price", async () => {
     data.from = liveFrom;
-    expect((await propertyBookingFacts("murray-cottage")).fromText).toBe("From £105/night");
+    const facts = await propertyBookingFacts("murray-cottage");
+    expect(facts.fromText).toBe("From £105/night");
+    expect(facts.perPersonText).toBe("about £18 per person per night when six share");
   });
 
   it("falls back like the properties page when the database is unavailable", async () => {
@@ -39,10 +43,11 @@ describe("propertyBookingFacts", () => {
     data.pets = {};
     const facts = await propertyBookingFacts("murray-cottage");
     expect(facts.fromText).toBe("From £104/night");
+    expect(facts.perPersonText).toBe("about £17 per person per night when six share");
     expect(facts.items[0].text).toBe("Dogs welcome");
   });
 
   it("returns nothing for an unknown property", async () => {
-    expect(await propertyBookingFacts("nope")).toEqual({ fromText: null, items: [] });
+    expect(await propertyBookingFacts("nope")).toEqual({ fromText: null, perPersonText: null, items: [] });
   });
 });
