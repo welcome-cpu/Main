@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PropertyMedia from "@/components/PropertyMedia";
@@ -289,6 +290,29 @@ export default async function PropertyPage({
             </Link>
           )}
         </div>
+
+        {property.floorPlan && (
+          <section className="mt-16">
+            <h2 className="text-2xl font-semibold text-foreground sm:text-3xl">Floor Plan</h2>
+            {/* The plan opens full size in a new tab, for zooming in on a phone. */}
+            <a
+              href={property.floorPlan.src}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`mt-6 block overflow-hidden rounded-2xl border border-border ${property.floorPlan.width < property.floorPlan.height ? "max-w-xl" : ""}`}
+            >
+              <Image
+                src={property.floorPlan.src}
+                width={property.floorPlan.width}
+                height={property.floorPlan.height}
+                alt={property.floorPlan.alt}
+                sizes={property.floorPlan.width < property.floorPlan.height ? "(min-width: 640px) 576px, 100vw" : "(min-width: 1152px) 1104px, 100vw"}
+                className="h-auto w-full"
+              />
+            </a>
+            <p className="mt-2 text-sm text-muted-foreground">Tap the plan to open it full size.</p>
+          </section>
+        )}
 
         {property.location && (
           <div className="mt-16 rounded-2xl border border-border bg-muted px-6 py-8 shadow-lg sm:px-10 sm:py-10">
