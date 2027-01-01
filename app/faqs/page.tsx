@@ -44,7 +44,7 @@ const faqs = [
   {
     question: "Is Murray Cottage suitable for families with children?",
     answer:
-      "Yes. Murray Cottage is our family home, sleeping six in three bedrooms: two king-size rooms and a twin room. There's an enclosed rear garden, a lounge with a sun lounge area, and a washing machine and dishwasher to keep holiday chores down. We don't provide a travel cot, high chair or stair gate, so please bring your own if you need them.",
+      "Yes. Murray Cottage is our family home, sleeping six in three bedrooms: two king-size rooms and a twin room. There's an enclosed rear garden, a lounge plus a sea-view porch, and a washing machine and dishwasher to keep holiday chores down. We don't provide a travel cot, high chair or stair gate, so please bring your own if you need them.",
   },
   {
     question: "Is the garden at Murray Cottage enclosed?",

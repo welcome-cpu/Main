@@ -236,7 +236,7 @@ export const welcomeGuides: WelcomeGuide[] = [
       "Well-behaved pets welcome",
       "Fully equipped kitchen",
       "Shower room",
-      "Lounge with a sun lounge area",
+      "Lounge, plus a sea-view porch",
       "Front and rear gardens",
       "Parking nearby",
     ],
@@ -334,7 +334,7 @@ export const welcomeGuides: WelcomeGuide[] = [
     },
     livingArea: {
       intro:
-        "The lounge and sun lounge area are designed for the whole group to relax together.",
+        "The lounge and sea-view porch are designed for the whole group to relax together.",
       features: ["Log burner with supplied logs", "Log basket"],
       instructions: [
         {
@@ -351,7 +351,7 @@ export const welcomeGuides: WelcomeGuide[] = [
     },
     garden: {
       intro:
-        "Front and rear gardens give everyone room to spread out, on top of the sun lounge area indoors.",
+        "Front and rear gardens give everyone room to spread out, on top of the sea-view porch indoors.",
       features: ["Front garden", "Rear garden"],
       instructions: [],
     },

@@ -114,7 +114,7 @@ export const properties = [
       "Ideal for families and larger groups – Sleeps 6",
       "3 bedrooms: two king-size rooms and a twin room",
       "Enclosed rear garden with a tiered patio, plus a front garden",
-      "Lounge with a sun lounge area",
+      "Lounge, plus a sea-view porch",
       "Sea views over the Moray Firth",
       "Dog-friendly throughout",
       "Log burner",
